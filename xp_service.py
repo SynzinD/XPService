@@ -10,19 +10,28 @@ def error(message):
     return {"status": "error", "message": message}
 
 
-def valid_xp(value):
-    return type(value) is int and value >= 0
-
-
-def add_xp(current_xp, earned_xp):
-    if not valid_xp(current_xp) or not valid_xp(earned_xp):
+def add_xp(current_xp: object, earned_xp: object):
+    # Make sure both XP values are integers.
+    if type(current_xp) is not int or type(earned_xp) is not int:
         return error("XP values must be nonnegative whole numbers.")
+
+    # Make sure neither XP value is negative.
+    if current_xp < 0 or earned_xp < 0:
+        return error("XP values must be nonnegative whole numbers.")
+
     return {"status": "success", "new_xp": current_xp + earned_xp}
 
 
-def check_level(current_xp, required_xp):
-    if not valid_xp(current_xp) or not valid_xp(required_xp) or required_xp == 0:
+def check_level(current_xp: object, required_xp: object):
+    # Make sure both XP values are integers.
+    if type(current_xp) is not int or type(required_xp) is not int:
         return error("Current XP must be nonnegative and required XP positive.")
+
+    # Make sure the XP values are within the allowed range.
+    if current_xp < 0 or required_xp <= 0:
+        return error("Current XP must be nonnegative and required XP positive.")
+
+    # Determine whether the character can level up.
     return {
         "status": "success",
         "can_level_up": current_xp >= required_xp,
